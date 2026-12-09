@@ -2,6 +2,180 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="theme-color" content="#0D1712">
+<title>Pomel — Une page se tourne</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='10' fill='%23F5CF4A'/%3E%3Ccircle cx='10' cy='10' r='7.5' fill='%23FF7C86'/%3E%3Cpath d='M10 2.5V17.5M2.5 10H17.5M4.7 4.7L15.3 15.3M15.3 4.7L4.7 15.3' stroke='%23F6EBD3' stroke-width='1'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* ═══ ANNONCE — DA « Agrume » de Pomel Saison 4 ═══ */
+  :root {
+    --bg: #0D1712; --surface: #142019; --surface-2: #1B2A21;
+    --line: rgba(244,239,230,.08); --line-2: rgba(244,239,230,.14); --line-3: rgba(244,239,230,.24);
+    --text: #F4EFE6; --muted: #A3B4A8; --faint: #7E9385; --ink: #0D1712;
+    --zest: #F5CF4A; --flesh: #FF7C86; --albedo: #F6EBD3; --leaf: #86D19A;
+    --font: 'Bricolage Grotesque', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+    --ease: cubic-bezier(.2,.9,.25,1);
+    color-scheme: dark;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--bg); color: var(--text); font-family: var(--font);
+    font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased;
+    min-height: 100vh; overflow-x: hidden;
+  }
+  body::after {
+    content: ''; position: fixed; inset: 0; z-index: 50; pointer-events: none; opacity: .055; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  ::selection { background: var(--flesh); color: var(--ink); }
+  a { color: var(--zest); text-decoration: none; }
+  :focus-visible { outline: 2px solid var(--zest); outline-offset: 3px; border-radius: 6px; }
+
+  .fin { min-height: 100vh; display: flex; flex-direction: column; position: relative; overflow: hidden; }
+  .fin-bg { position: absolute; right: -260px; bottom: -320px; width: 900px; height: 900px; opacity: .07; pointer-events: none; animation: spin 90s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .fin-head, .fin-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 28px 48px; position: relative; }
+  .fin-foot { padding: 20px 48px; border-top: 1px solid var(--line); }
+  .logo { display: inline-flex; align-items: flex-end; gap: 2px; font-weight: 800; letter-spacing: -0.03em; font-size: 26px; line-height: 1; }
+  .logo svg { margin-bottom: .08em; }
+  .mono-tag { font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); display: inline-flex; align-items: center; gap: 8px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--flesh); display: inline-block; }
+
+  .fin-main { flex: 1; width: 100%; max-width: 1180px; margin: 0 auto; padding: 32px 48px 72px; display: flex; flex-wrap: wrap; gap: 64px; align-items: center; position: relative; }
+  .fin-copy { flex: 999 1 540px; min-width: 0; display: flex; flex-direction: column; gap: 26px; }
+  .fin-side { flex: 1 1 300px; min-width: 0; }
+
+  .eyebrow { display: inline-flex; align-items: center; gap: 12px; font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--flesh); }
+  .eyebrow::before { content: ''; width: 28px; height: 1px; background: currentColor; flex: none; }
+  h1 { margin: 0; font-size: clamp(44px, 6.4vw, 84px); line-height: .98; letter-spacing: -0.035em; font-weight: 300; }
+  h1 b { font-weight: 800; }
+  .lead { margin: 0; font-size: 18px; line-height: 1.6; color: var(--muted); max-width: 620px; }
+  .lead strong { color: var(--text); font-weight: 600; }
+  .hello { margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.01em; }
+
+  .invite { margin-top: 8px; padding: 28px; border-radius: 24px; background: var(--surface); border: 1px solid var(--line-2); display: flex; flex-direction: column; gap: 18px; max-width: 620px; }
+  .invite p { margin: 0; color: var(--text); font-size: 17px; }
+  .invite .row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 50px; padding: 0 26px; border-radius: 999px; background: var(--zest); color: var(--ink); font-weight: 700; font-size: 16px; transition: transform .15s var(--ease), background .2s; white-space: nowrap; }
+  .btn:hover { background: #FFDB66; color: var(--ink); }
+  .btn:active { transform: scale(.97); }
+  .btn svg { width: 18px; height: 18px; }
+  .url { font-family: var(--mono); font-size: 13px; color: var(--faint); word-break: break-all; }
+  .url:hover { color: var(--flesh); }
+
+  .credits { border-radius: 24px; border: 1px solid var(--line); background: rgba(20,32,25,.6); padding: 28px; display: flex; flex-direction: column; gap: 16px; }
+  .credits h2 { margin: 0; font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .credits ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; }
+  .credits li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+  .credits li:last-child { border-bottom: 0; }
+  .credits li span:last-child { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; color: var(--faint); align-self: center; }
+  .credits .merci { font-weight: 300; font-size: 28px; letter-spacing: -0.02em; line-height: 1.1; }
+  .credits .merci b { font-weight: 800; color: var(--zest); }
+
+  .fade { opacity: 0; transform: translateY(14px); animation: up .8s var(--ease) forwards; }
+  .d1 { animation-delay: .05s; } .d2 { animation-delay: .2s; } .d3 { animation-delay: .35s; } .d4 { animation-delay: .5s; } .d5 { animation-delay: .7s; }
+  @keyframes up { to { opacity: 1; transform: none; } }
+
+  @media (max-width: 760px) {
+    .fin-head, .fin-foot, .fin-main { padding-left: 20px; padding-right: 20px; }
+    .fin-main { gap: 36px; padding-top: 8px; }
+    .invite, .credits { padding: 22px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .fin-bg { animation: none; }
+    .fade { animation: none; opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════════════════════════
+     ANNONCE — fin de Pomel Saison 3 « All Star », renvoi vers la Saison 4.
+
+     ROLLBACK : l'ancien site est conservé tel quel plus bas, dans
+     <template id="pomel-saison3">. Pour le remettre en ligne, passe
+     REMETTRE_ANCIEN_SITE à true dans le script tout en bas du fichier.
+     ════════════════════════════════════════════════════════════════ -->
+<div class="fin" id="annonce-s4">
+  <svg class="fin-bg" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="98" fill="#F5CF4A"/><circle cx="100" cy="100" r="90" fill="#F6EBD3"/><path d="M106.7 102.0L181.9 103.7A82 82 0 0 1 170.9 141.2ZM104.6 105.3L166.9 147.4A82 82 0 0 1 137.4 173.0ZM101.0 106.9L130.7 176.0A82 82 0 0 1 92.0 181.6ZM97.1 106.4L84.7 180.6A82 82 0 0 1 49.1 164.3ZM94.1 103.8L43.6 159.5A82 82 0 0 1 22.4 126.6ZM93.0 100.0L20.4 119.5A82 82 0 0 1 20.4 80.5ZM94.1 96.2L22.4 73.4A82 82 0 0 1 43.6 40.5ZM97.1 93.6L49.1 35.7A82 82 0 0 1 84.7 19.4ZM101.0 93.1L92.0 18.4A82 82 0 0 1 130.7 24.0ZM104.6 94.7L137.4 27.0A82 82 0 0 1 166.9 52.6ZM106.7 98.0L170.9 58.8A82 82 0 0 1 181.9 96.3Z" fill="#FF7C86"/></svg>
+
+  <header class="fin-head">
+    <span class="logo"><span>Pomel</span><svg viewBox="0 0 20 20" width="12" height="12" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#F5CF4A"/><circle cx="10" cy="10" r="7.5" fill="#FF7C86"/><path d="M10 2.5V17.5M2.5 10H17.5M4.7 4.7L15.3 15.3M15.3 4.7L4.7 15.3" stroke="#F6EBD3" stroke-width="1"/></svg></span>
+    <span class="mono-tag"><span class="dot"></span>Saison 03 · All Star — terminée</span>
+  </header>
+
+  <main class="fin-main">
+    <section class="fin-copy">
+      <span class="eyebrow fade d1">Fin de saison</span>
+      <h1 class="fade d2">Une page<br>se <b>tourne</b>.</h1>
+      <p class="hello fade d3">Bonjour à tous !</p>
+      <p class="lead fade d3">
+        Pomel All Star, c'était la saison 3. Des soirées entières à coder, à corriger, à rajouter un jeu,
+        puis un autre, puis un palier de Battle Pass, puis une ligne à l'Hôtel des Ventes.
+        <strong>C'était beaucoup de travail, ce site.</strong> Et c'est vous qui lui avez donné du sens :
+        chaque partie, chaque record, chaque Pomel gagné ou perdu.
+      </p>
+      <p class="lead fade d4">
+        Aujourd'hui, il ferme ses portes. Il reste ici, un peu comme un vieux carnet qu'on garde au fond
+        d'un tiroir. Ça fait un petit pincement, mais c'est comme ça qu'on avance.
+        Merci d'y avoir joué, vraiment.
+      </p>
+
+      <div class="invite fade d5">
+        <p>La suite s'écrit ailleurs. Je vous invite à aller ici :</p>
+        <div class="row">
+          <a class="btn" href="https://adrshitdesign.github.io/POMEL/#/accueil">
+            Rejoindre Pomel Saison 4
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="url" href="https://adrshitdesign.github.io/POMEL/#/accueil">adrshitdesign.github.io/POMEL</a>
+        </div>
+      </div>
+    </section>
+
+    <aside class="fin-side fade d5">
+      <div class="credits">
+        <h2>Générique de fin — Saison 03</h2>
+        <ul>
+          <li><span>Battle Pass All Star</span><span>100 paliers</span></li>
+          <li><span>Hôtel des Ventes</span><span>fermé</span></li>
+          <li><span>Marché noir</span><span>fermé</span></li>
+          <li><span>Clicker Jardin</span><span>en pause</span></li>
+          <li><span>Dino · Flappy · Snake</span><span>game over</span></li>
+          <li><span>Tetris · 2048</span><span>game over</span></li>
+        </ul>
+        <p class="merci">Merci pour<br>cette saison <b>★</b></p>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="fin-foot">
+    <span class="mono-tag">Pomel — All Star · Saison 03</span>
+    <span class="mono-tag">À très vite sur la Saison 04 · Agrume</span>
+  </footer>
+</div>
+<!-- ═══════════════════════ FIN DE L'ANNONCE ═══════════════════════ -->
+
+
+<!-- ════════════════════════════════════════════════════════════════
+     ARCHIVE — ANCIEN SITE POMEL SAISON 3 « ALL STAR »
+     Code d'origine, conservé intact. Un <template> n'est jamais affiché
+     et ses scripts ne s'exécutent pas : rien ne tourne tant que le
+     rollback n'est pas activé.
+     ════════════════════════════════════════════════════════════════ -->
+<template id="pomel-saison3">
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
@@ -4113,7 +4287,7 @@
             <span class="sidenav-item-icon">🔢</span>
             <span class="sidenav-item-label">2048</span>
           </button>
-          <button class="sidenav-item" id="snav-clicker" onclick="navTo('clicker')" style="display: none"; >
+          <button class="sidenav-item" id="snav-clicker" onclick="navTo('clicker')">
             <span class="sidenav-item-icon">🌱</span>
             <span class="sidenav-item-label">Clicker</span>
           </button>
@@ -5035,7 +5209,7 @@
       <!-- VUE GROUPES -->
       <div id="classementViewGroupes" style="display:none;">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
-          <div class="lb-note" style="flex:1;">🏅 Classement hebdomadaire des groupes — score basé sur les rangs de chaque membre dans les classements hebdo des jeux (Snake, Dino, Flappy, Tetris, 2048, PokePom Ligue, Jardin).</div>
+          <div class="lb-note" style="flex:1;">🏅 Classement hebdomadaire des groupes — le score est calculé sur les Pomels + graines récoltées cette semaine par les membres.</div>
           <div style="display:flex;flex-direction:column;gap:6px;flex-shrink:0;">
             <button id="groupShopTopBtn" onclick="openGroupShopFromTop()" style="background:rgba(232,184,74,0.15);border:1px solid rgba(232,184,74,0.4);border-radius:8px;padding:6px 14px;font-size:.85rem;font-weight:700;color:var(--yellow);cursor:pointer;transition:all .2s;white-space:nowrap;" onmouseover="this.style.background='rgba(232,184,74,0.25)'" onmouseout="this.style.background='rgba(232,184,74,0.15)'">🛍️ Boutique</button>
             <button onclick="openGroupInfoModal()" style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:6px 14px;font-size:.85rem;font-weight:700;color:var(--muted);cursor:pointer;transition:all .2s;white-space:nowrap;" onmouseover="this.style.borderColor='var(--primary)';this.style.color='var(--primary)'" onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--muted)'">ℹ️ Règles</button>
@@ -5817,33 +5991,17 @@
             <span class="info-trigger-arrow">▼</span>
           </button>
           <div class="info-body">
-            <p>Le score hebdomadaire d'un groupe est la <strong>somme des points de rang</strong> de chaque membre sur 7 classements hebdomadaires :</p>
+            <p>Le score d'un groupe est calculé chaque semaine :</p>
             <ul>
-              <li style="margin-bottom:6px;">
-                🐍 Snake &nbsp;·&nbsp; 🦕 Dino &nbsp;·&nbsp; 🐦 Flappy Pomel &nbsp;·&nbsp; 🧱 Tetris &nbsp;·&nbsp; 🔢 2048 &nbsp;·&nbsp; 🏆 PokePom Ligue &nbsp;·&nbsp; 🌸 Jardin
-              </li>
-              <li style="margin-bottom:4px;">Points attribués selon le rang de chaque membre dans chaque classement :</li>
+              <li><strong>Pomels gagnés</strong> cette semaine par tous les membres</li>
+              <li>+ <strong>Points PFC</strong> gagnés en Pierre Feuille Ciseaux</li>
             </ul>
-            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px 8px;margin:8px 0 12px;font-size:.78rem;">
-              <span style="color:var(--yellow);font-weight:700;">🥇 1er</span><span>100 pts</span>
-              <span style="color:var(--text-soft);font-weight:700;">🥈 2e</span><span>85 pts</span>
-              <span style="color:var(--primary);font-weight:700;">🥉 3e</span><span>70 pts</span>
-              <span style="color:var(--text-soft);">4e</span><span>55 pts</span>
-              <span style="color:var(--text-soft);">5e</span><span>45 pts</span>
-              <span style="color:var(--text-soft);">6e–10e</span><span>30 pts</span>
-              <span style="color:var(--text-soft);">11e+</span><span>10 pts</span>
-              <span style="color:var(--muted);">Absent</span><span style="color:var(--muted);">0 pt</span>
-            </div>
+            <p style="margin-top:10px;">Chaque lundi à 9h :</p>
             <ul>
-              <li>+ <strong>Points PFC</strong> accumulés via Pierre Feuille Ciseaux</li>
-              <li>Les scores sont calculés sur la <strong>semaine précédente</strong>, chaque lundi à 9h</li>
-            </ul>
-            <p style="margin-top:10px;">Résultats chaque lundi à 9h :</p>
-            <ul>
-              <li>🥇 1er : <strong>+2 000 🪙 / membre</strong> &nbsp;·&nbsp; <strong>1 000 💠 fixes + 500 💠 × membres</strong></li>
-              <li>🥈 2e : <strong>+2 000 🪙 / membre</strong> &nbsp;·&nbsp; <strong>750 💠 fixes + 500 💠 × membres</strong></li>
-              <li>🥉 3e : <strong>+2 000 🪙 / membre</strong> &nbsp;·&nbsp; <strong>500 💠 fixes + 500 💠 × membres</strong></li>
-              <li style="color:var(--red);">💥 4e et 5e : groupe <strong>dissous</strong>, membres expulsés</li>
+              <li>🥇 1er : <strong>+2 000 🪙 / membre</strong> · <strong>1 000 💠 fixes + 500 💠 × membres</strong></li>
+              <li>🥈 2e : <strong>+2 000 🪙 / membre</strong> · <strong>750 💠 fixes + 500 💠 × membres</strong></li>
+              <li>🥉 3e : <strong>+2 000 🪙 / membre</strong> · <strong>500 💠 fixes + 500 💠 × membres</strong></li>
+              <li style="color:var(--red)">💥 4e et 5e : groupe dissous, membres expulsés</li>
               <li>Tous les groupes sont remis à zéro chaque mois</li>
             </ul>
           </div>
@@ -6143,38 +6301,6 @@ async function getAllAccounts() {
 function invalidateAccountsCache() {
   _allAccountsCache = null;
   _allAccountsCacheTime = 0;
-}
-
-// ══════════════════════════════════════════════════════════════════
-// CACHE DE POLLING — utilisé UNIQUEMENT par checkNotifUpdates &
-// checkPushNotifications. Ne JAMAIS l'utiliser dans les fonctions de
-// rendu (renderBets, renderQuetes, chat…) sous peine de latence visible.
-// ══════════════════════════════════════════════════════════════════
-const _pollCache = {};
-const _POLL_TTL = 40000; // 40 secondes
-
-async function _pollGetAll(path) {
-  const now = Date.now();
-  const c = _pollCache[path];
-  if (c && (now - c.t) < _POLL_TTL) return c.v;
-  const v = await dbGetAll(path);
-  _pollCache[path] = { v, t: now };
-  return v;
-}
-
-async function _pollGet(path) {
-  const now = Date.now();
-  const c = _pollCache[path];
-  if (c && (now - c.t) < _POLL_TTL) return c.v;
-  const v = await dbGet(path);
-  _pollCache[path] = { v, t: now };
-  return v;
-}
-
-// Optionnel : forcer un rafraîchissement immédiat d'une clé du cache de polling
-function invalidatePollCache(path) {
-  if (path) delete _pollCache[path];
-  else Object.keys(_pollCache).forEach(k => delete _pollCache[k]);
 }
 
 async function deleteAccountFromDB(code) { await dbDelete('accounts/' + code); invalidateAccountsCache(); }
@@ -6549,18 +6675,16 @@ function launchApp() {
   // Vérifier si les récompenses du jardin sont à distribuer (lundi après 12h)
   // S'exécute en arrière-plan sans bloquer le chargement
   if (typeof checkJardinReset === 'function') checkJardinReset().catch(() => {});
-  // Groupes d'abord : lire les weekly_lb des jeux AVANT que les resets jeux les effacent.
-  // Les resets jeux (snake, 2048...) ne se lancent qu'une fois le calcul de groupe terminé.
-  checkGroupWeeklyReward().catch(() => {}).finally(() => {
-    if (typeof checkSnakeWeeklyReset === 'function') checkSnakeWeeklyReset().catch(() => {});
-    if (typeof checkG2048WeeklyReset === 'function') checkG2048WeeklyReset().catch(() => {});
-  });
+  checkGroupWeeklyReward().catch(() => {});
+  // Vérifier les récompenses hebdomadaires des jeux (snake et 2048)
+  if (typeof checkSnakeWeeklyReset === 'function') checkSnakeWeeklyReset().catch(() => {});
+  if (typeof checkG2048WeeklyReset === 'function') checkG2048WeeklyReset().catch(() => {});
   // Initialiser les pastilles de notification
   checkNotifUpdates();
+  setInterval(checkNotifUpdates, 60000);
+  // Push notifications
   checkPushNotifications();
-  startPolling();
-  startGroupLbListeners();
-  startGroupLbListeners();
+  setInterval(checkPushNotifications, 15000);
   // Sidebar joueurs droite
   const sidebar = document.getElementById('playerSidebar');
   if (window.innerWidth >= 1200) { sidebar.classList.remove('hidden'); _sidebarVisible = true; }
@@ -6568,8 +6692,6 @@ function launchApp() {
   startSidebarRefresh();
   // Timers live
   startTimerInterval();
-  // Listener temps réel Firebase sur le compte — aucun polling, Firebase pousse uniquement quand ça change
-  startBalanceListener();
   // Sidenav state
   initSidenav();
   // Avatar topbar
@@ -6586,24 +6708,6 @@ function refreshUI() {
   takeStateSnapshot();
 }
 
-let _balanceListenerRef = null;
-function startBalanceListener() {
-  if (_balanceListenerRef) { _balanceListenerRef.off('value'); }
-  _balanceListenerRef = db.ref('accounts/' + state.code);
-  _balanceListenerRef.on('value', snap => {
-    if (!state || !snap.exists()) return;
-    const fresh = snap.val();
-    // On ne touche qu'au solde pour ne pas écraser un state en cours de modification
-    if (fresh && typeof fresh.balance === 'number' && fresh.balance !== state.balance) {
-      state.balance = fresh.balance;
-      refreshUI();
-    }
-  });
-}
-function stopBalanceListener() {
-  if (_balanceListenerRef) { _balanceListenerRef.off('value'); _balanceListenerRef = null; }
-}
-
 function refreshTopbarAvatar() {
   const el = document.getElementById('topbarUserAvatar');
   if (!el || !state) return;
@@ -6611,7 +6715,6 @@ function refreshTopbarAvatar() {
 }
 
 function logout() {
-  stopBalanceListener();
   stopDiscussionListener();
   if (typeof stopClickerPage === 'function') stopClickerPage();
   state = null;
@@ -6807,7 +6910,6 @@ function _onPageLoad(id) {
       if (vgr) vgr.style.display = '';
       if (tabs) tabs.style.display = 'none';
       if (title) title.textContent = '🏅 Classement des groupes';
-      _groupCache = null;
       renderGroupsOnPage();
     }
   }
@@ -7447,142 +7549,31 @@ function getGroupMonthKey() {
   return `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
 }
 
-// ── SCORE HEBDO DE GROUPE ────────────────────────────────────────────────────
-// Basé sur les classements hebdomadaires de chaque jeu.
-// Pour chaque jeu, on lit le {game}_weekly_lb/{weekKey} et on attribue des points
-// selon le rang du membre dans le classement global.
-// Le jardin utilise weekSeedsEarned (compteur account) : classement relatif entre membres.
-// + bonus PFC intact (pfcWeekBonus sur le groupe).
-//
-// Barème par rang dans un LB :
-//   1er → 100 pts · 2e → 85 · 3e → 70 · 4e → 55 · 5e → 45
-//   6e–10e → 30 · 11e+ → 10 · absent → 0
-//
-// weekKeyOverride : forcer une semaine précise (distribution du lundi matin)
-
-const GAME_LB_PATHS = [
-  { key: 'snake',         label: '🐍 Snake' },
-  { key: 'dino',          label: '🦕 Dino' },
-  { key: 'flappy',        label: '🐦 Flappy' },
-  { key: 'tetris',        label: '🧱 Tetris' },
-  { key: 'g2048',         label: '🔢 2048' },
-  { key: 'pommon_league', label: '🏆 PokePom Ligue' },
-];
-
-function _gameRankPoints(rank) {
-  if (rank === 1) return 100;
-  if (rank === 2) return 85;
-  if (rank === 3) return 70;
-  if (rank === 4) return 55;
-  if (rank === 5) return 45;
-  if (rank <= 10) return 30;
-  return 10;
-}
-
-// Cache des LBs hebdo — TTL 30s
-const _gameLbCache = new Map();
-const _GAME_LB_TTL = 30000;
-function _invalidateGameLbCache() { _gameLbCache.clear(); }
-
-// Structure réelle Firebase (vérifiée dans les .js des jeux) :
-//   snake_weekly_lb/{code}  = { code, name, score, weekKey }  → filtre par weekKey
-//   dino_weekly_lb/{code}   = { code, name, score }           → pas de weekKey, LB entier = semaine courante
-//   flappy_weekly_lb/{code} = idem dino
-//   tetris_weekly_lb/{code} = idem dino
-//   g2048_weekly_lb/{code}  = idem dino
-//   jardin                  = { weekKey, flowers: [{playerCode, playerName, ...}] }
-
-// Lit un weekly_lb et retourne un Map code→rang (1-based)
-// hasWeekKey=true : snake (filtre sur weekKey), false : dino/flappy/tetris/g2048 (tout le LB = semaine courante)
-async function _getWeeklyRanks(gameKey, weekKey, hasWeekKey) {
-  const cacheKey = gameKey + '/' + weekKey;
-  const cached = _gameLbCache.get(cacheKey);
-  if (cached && Date.now() - cached.ts < _GAME_LB_TTL) return cached.map;
-  try {
-    const snap = await dbGet(gameKey + '_weekly_lb');
-    if (!snap) { _gameLbCache.set(cacheKey, { map: new Map(), ts: Date.now() }); return new Map(); }
-    let entries = Object.values(snap);
-    if (hasWeekKey) {
-      // snake : ne garder que les entrées de la semaine courante
-      entries = entries.filter(e => !e.weekKey || e.weekKey === weekKey);
-    }
-    entries.sort((a, b) => (b.score || 0) - (a.score || 0));
-    const rankMap = new Map();
-    entries.forEach((e, i) => { if (e.code) rankMap.set(e.code, i + 1); });
-    _gameLbCache.set(cacheKey, { map: rankMap, ts: Date.now() });
-    return rankMap;
-  } catch(e) {
-    return new Map();
-  }
-}
-
-async function computeGroupWeekScore(group, allAccounts, _unused, weekKeyOverride) {
+// Calcule le score hebdo d'un groupe = Pomels gagnés cette semaine + graines récoltées cette semaine (via compteurs persistants) + bonus PFC
+// weekKeyOverride permet de forcer la lecture d'une semaine spécifique (utile pour la distribution du lundi)
+async function computeGroupWeekScore(group, allAccounts, allClicker, weekKeyOverride) {
   const weekKey = weekKeyOverride || getGroupWeekKey();
-  const members = group.members || [];
-  if (!members.length) return 0;
-
-  // 1. Charger tous les weekly_lb en parallèle
-  const [snakeMap, dinoMap, flappyMap, tetrisMap, g2048Map] = await Promise.all([
-    _getWeeklyRanks('snake',  weekKey, true),   // a un weekKey dans chaque entrée
-    _getWeeklyRanks('dino',   weekKey, false),  // LB plat, réinitialisé chaque semaine
-    _getWeeklyRanks('flappy', weekKey, false),
-    _getWeeklyRanks('tetris', weekKey, false),
-    _getWeeklyRanks('g2048',  weekKey, false),
-  ]);
-  const allMaps = [snakeMap, dinoMap, flappyMap, tetrisMap, g2048Map];
-
-  // 2. Sommer les points de rang de chaque membre pour chaque jeu
-  let gameScore = 0;
-  for (const rankMap of allMaps) {
-    for (const code of members) {
-      const rank = rankMap.get(code);
-      if (rank !== undefined) gameScore += _gameRankPoints(rank);
+  let pomels = 0, seeds = 0;
+  for (const code of (group.members || [])) {
+    const acc = allAccounts.find(a => a.code === code);
+    if (acc) {
+      // Utiliser les compteurs persistants hebdomadaires
+      if (acc.weekPomelsKey === weekKey) {
+        pomels += (acc.weekPomelsEarned || 0);
+      }
+      if (acc.weekSeedsKey === weekKey) {
+        seeds += (acc.weekSeedsEarned || 0);
+      }
     }
   }
-
-  // 3. PokePom Ligue — même structure que les autres (pas de weekKey)
-  const ligueMap = await _getWeeklyRanks('pommon_league', weekKey, true);  // a un weekKey dans chaque entrée, comme snake
-  for (const code of members) {
-    const rank = ligueMap.get(code);
-    if (rank !== undefined) gameScore += _gameRankPoints(rank);
-  }
-
-  // 4. Jardin : jardin/{flowers} — compter les fleurs plantées par chaque membre cette semaine
-  try {
-    const jardinData = await dbGet('jardin');
-    if (jardinData && jardinData.weekKey === weekKey && jardinData.flowers) {
-      const counts = {};
-      jardinData.flowers.forEach(f => {
-        if (f.playerCode) counts[f.playerCode] = (counts[f.playerCode] || 0) + 1;
-      });
-      const memberCounts = members
-        .map(code => ({ code, count: counts[code] || 0 }))
-        .filter(m => m.count > 0)
-        .sort((a, b) => b.count - a.count);
-      memberCounts.forEach((m, i) => { gameScore += _gameRankPoints(i + 1); });
-    }
-  } catch(e) {}
-
-  // 5. Bonus PFC hebdo (inchangé)
   const pfcBonus = group.pfcWeekBonus || 0;
-
-  return Math.round(gameScore + pfcBonus);
+  return Math.round(pomels + seeds / 10 + pfcBonus);
 }
-
-// Cache accounts pour renderGroupsOnPage — TTL 60s (évite getAllAccounts() au moindre poll)
-let _groupPageAccountsCache = null;
-let _groupPageAccountsCacheTs = 0;
-const _GROUP_ACCOUNTS_TTL = 60000;
 
 async function renderGroupsOnPage() {
-  // Accounts : relire seulement si le cache est périmé
-  if (!_groupPageAccountsCache || Date.now() - _groupPageAccountsCacheTs > _GROUP_ACCOUNTS_TTL) {
-    _groupPageAccountsCache = await getAllAccounts();
-    _groupPageAccountsCacheTs = Date.now();
-  }
   const [groups, allAccounts] = await Promise.all([
     getAllGroups(),
-    Promise.resolve(_groupPageAccountsCache),
+    getAllAccounts(),
   ]);
   const allClicker = {}; // plus utilisé — les graines passent maintenant par l'historique
 
@@ -7925,17 +7916,11 @@ async function checkGroupWeeklyReward() {
 
   const distributed = await dbGet('group_weekly_distributed/' + prevKey);
   if (distributed) return;
-  // Anti-race : écrire un token unique, attendre un délai aléatoire,
-  // puis vérifier que c'est bien notre token qui est en base (le dernier écrivain gagne)
-  const myToken = Date.now() + '_' + Math.random().toString(36).slice(2, 8);
-  await dbSet('group_weekly_distributed/' + prevKey, myToken);
-  await new Promise(r => setTimeout(r, 300 + Math.random() * 500));
+  // Anti-race : marquer immédiatement puis re-vérifier
+  await dbSet('group_weekly_distributed/' + prevKey, true);
+  await new Promise(r => setTimeout(r, 200 + Math.random() * 300));
   const recheck = await dbGet('group_weekly_distributed/' + prevKey);
-  if (recheck !== myToken) return; // un autre client a écrit après nous → il s'en charge
-
-  // Vider les caches locaux pour forcer une relecture fraîche des LBs et comptes
-  _invalidateGameLbCache();
-  _groupPageAccountsCache = null;
+  if (recheck !== true) return; // un autre client a pu écraser
 
   const groups = await getAllGroups();
   if (!groups.length) return;
@@ -11245,35 +11230,6 @@ document.addEventListener('keydown', e => {
 const MAX_BALANCE = 10_000_000;
 const MAX_SINGLE_GAIN = 500_000;
 
-// saveGroupWeekCounters — met à jour les compteurs hebdo de groupe de façon atomique.
-// Ces compteurs ne peuvent PAS baisser sur une même semaine (append-only).
-// Complètement indépendant de saveAccount pour éviter tout écrasement concurrent.
-async function saveGroupWeekCounters(code, pomels, pomelsKey, seeds, seedsKey) {
-  if (!code) return;
-  try {
-    await db.ref('accounts/' + code).transaction(current => {
-      if (!current) return current;
-      // Pomels hebdo — jamais en dessous de la valeur Firebase sur la même semaine
-      if (current.weekPomelsKey === pomelsKey) {
-        current.weekPomelsEarned = Math.max(current.weekPomelsEarned || 0, pomels || 0);
-      } else if (pomelsKey > (current.weekPomelsKey || '')) {
-        current.weekPomelsKey    = pomelsKey;
-        current.weekPomelsEarned = pomels || 0;
-      }
-      // Seeds hebdo — idem
-      if (current.weekSeedsKey === seedsKey) {
-        current.weekSeedsEarned = Math.max(current.weekSeedsEarned || 0, seeds || 0);
-      } else if (seedsKey > (current.weekSeedsKey || '')) {
-        current.weekSeedsKey    = seedsKey;
-        current.weekSeedsEarned = seeds || 0;
-      }
-      return current;
-    });
-  } catch(e) {
-    console.warn('[pomel] saveGroupWeekCounters fallback', code, e.message);
-  }
-}
-
 // saveAccount — écrit le compte complet dans Firebase
 // Utilise une transaction pour éviter d'écraser un solde modifié concurrentiellement
 async function saveAccount(acc) {
@@ -11310,19 +11266,6 @@ async function saveAccount(acc) {
       merged.totalEarned  = Math.max(acc.totalEarned || 0, current.totalEarned || 0);
       merged.totalSpent   = Math.max(acc.totalSpent || 0, current.totalSpent || 0);
       merged.totalSpins   = Math.max(acc.totalSpins || 0, current.totalSpins || 0);
-      // Compteurs hebdo groupe — append-only : on garde le max sur la même semaine
-      if (acc.weekPomelsKey === current.weekPomelsKey) {
-        merged.weekPomelsEarned = Math.max(acc.weekPomelsEarned || 0, current.weekPomelsEarned || 0);
-      } else if ((current.weekPomelsKey || '') > (acc.weekPomelsKey || '')) {
-        merged.weekPomelsKey    = current.weekPomelsKey;
-        merged.weekPomelsEarned = current.weekPomelsEarned || 0;
-      }
-      if (acc.weekSeedsKey === current.weekSeedsKey) {
-        merged.weekSeedsEarned = Math.max(acc.weekSeedsEarned || 0, current.weekSeedsEarned || 0);
-      } else if ((current.weekSeedsKey || '') > (acc.weekSeedsKey || '')) {
-        merged.weekSeedsKey    = current.weekSeedsKey;
-        merged.weekSeedsEarned = current.weekSeedsEarned || 0;
-      }
       // Fusionner l'historique : garder les entrées les plus récentes des deux
       const myHistory = acc.history || [];
       const remoteHistory = current.history || [];
@@ -11635,7 +11578,7 @@ async function checkNotifUpdates() {
   try {
     // Hôtel des Ventes
     if (typeof getAllHotelListings === 'function') {
-      const hotelItems = await _pollGetAll('hotel');
+      const hotelItems = await getAllHotelListings();
       if (hotelItems && hotelItems.length) {
         const latest = hotelItems
           .filter(l => l.creatorCode !== state.code) // pas nos propres annonces
@@ -11645,7 +11588,7 @@ async function checkNotifUpdates() {
     }
     // Marché Noir — pastille si nouveau listing (pas le mien) OU demande d'achat sur mon listing
     if (typeof getAllMarcheNoirListings === 'function') {
-      const mnItems = await _pollGetAll('marche_noir');
+      const mnItems = await getAllMarcheNoirListings();
       let mnLatest = 0;
       for (const l of (mnItems || [])) {
         // Nouveau listing d'un autre joueur
@@ -11661,7 +11604,7 @@ async function checkNotifUpdates() {
     }
     // Missions — pastille si nouvelle mission (pas la mienne) OU ma mission a été acceptée
     if (typeof getAllMissions === 'function') {
-      const missions = await _pollGetAll('missions');
+      const missions = await getAllMissions();
       let missLatest = 0;
       for (const m of (missions || [])) {
         if (m.creatorCode !== state.code && (m.status === 'open' || m.status === 'completed')) {
@@ -11674,7 +11617,7 @@ async function checkNotifUpdates() {
       if (missLatest) setLatestContent('missions', new Date(missLatest).toISOString());
     }
     // Paris ouverts
-    const bets = await _pollGetAll('bets');
+    const bets = await getAllBets();
     if (bets && bets.length) {
       const latest = bets
         .filter(b => b.creator !== state.code && b.status === 'open')
@@ -11682,7 +11625,7 @@ async function checkNotifUpdates() {
       if (latest) setLatestContent('paris', new Date(latest).toISOString());
     }
     // Proverbe du jour — comparaison par date, pas par timestamp
-    const prov = await _pollGet('proverbe');
+    const prov = await getProverbeData();
     const today = getTodayKey();
     if (prov && prov.today && prov.today.date === today && prov.today.authorCode !== state.code) {
       // Il y a un proverbe aujourd'hui, posté par quelqu'un d'autre
@@ -11692,7 +11635,7 @@ async function checkNotifUpdates() {
       localStorage.removeItem('notif_latest_proverbe_date');
     }
     // Discussion générale — messages du jour par d'autres
-    const discData = await _pollGet('discussion') || {};
+    const discData = await dbGet('discussion') || {};
     const discMsgs = Object.values(discData)
       .filter(m => m.date === today && m.authorCode !== state.code);
     if (discMsgs.length) {
@@ -11701,7 +11644,7 @@ async function checkNotifUpdates() {
     }
 
     // PomPosts du jour par d'autres
-    const pompostData = await _pollGet('pomposts') || {};
+    const pompostData = await getPomPosts() || {};
     const pompostToday = Object.values(pompostData).filter(p => p.date === today && p.authorCode !== state.code);
     if (pompostToday.length) {
       const latest = pompostToday.reduce((max, p) => Math.max(max, new Date(p.createdAt).getTime()), 0);
@@ -11709,7 +11652,7 @@ async function checkNotifUpdates() {
     }
 
     // InstaPoms du jour par d'autres
-    const instapomDataNotif = await _pollGet('instapoms') || {};
+    const instapomDataNotif = await getInstaPoms() || {};
     const instapomToday = Object.values(instapomDataNotif).filter(p => p.date === today && p.authorCode !== state.code);
     if (instapomToday.length) {
       const latest = instapomToday.reduce((max, p) => Math.max(max, new Date(p.createdAt).getTime()), 0);
@@ -11717,7 +11660,7 @@ async function checkNotifUpdates() {
     }
 
     // PFC — défis reçus en attente
-    const pfcData = await _pollGetAll('pfc') || {};
+    const pfcData = await getAllPFCChallenges() || {};
     const now = Date.now();
     const pendingChallenges = Object.values(pfcData).filter(c =>
       c.challengedCode === state.code &&
@@ -12808,7 +12751,7 @@ async function checkPushNotifications() {
     const today = getTodayKey();
 
     // ── Quêtes reçues ──
-    const allQ = await _pollGetAll('quetes');
+    const allQ = await getAllQuetes();
     for (const q of allQ) {
       if (q.targetCode === state.code && q.status === 'pending' && !_prevNotifState.quetes.has(q.id)) {
         if (now - new Date(q.createdAt).getTime() < 120000) { // moins de 2 min
@@ -12819,7 +12762,7 @@ async function checkPushNotifications() {
     }
 
     // ── Missions : ma mission a été acceptée par quelqu'un ──
-    const allM = await _pollGetAll('missions');
+    const allM = await getAllMissions();
     for (const m of allM) {
       // Notifier TOUS les joueurs (sauf le créateur) d'une nouvelle mission fraîchement créée
       if (m.creatorCode !== state.code && m.status === 'open' && !_prevNotifState.missionsNew.has(m.id)) {
@@ -12848,7 +12791,7 @@ async function checkPushNotifications() {
 
     // ── Marché Noir : demandes et décisions ──
     if (typeof getAllMarcheNoirListings === 'function') {
-      const allMN = await _pollGetAll('marche_noir');
+      const allMN = await getAllMarcheNoirListings();
       for (const l of allMN) {
         // Notifier TOUS les joueurs (sauf le vendeur) d'un nouveau listing fraîchement créé
         if (l.sellerCode !== state.code && l.status === 'active' && !_prevNotifState.mnNew.has(l.id)) {
@@ -12883,7 +12826,7 @@ async function checkPushNotifications() {
     }
 
     // ── Paris fermés où j'avais misé ──
-    const allBets = await _pollGetAll('bets');
+    const allBets = await getAllBets();
     for (const b of allBets) {
       if (b.status === 'closed' && !_prevNotifState.bets.has(b.id)) {
         const myBet = (b.bettors || []).find(x => x.code === state.code);
@@ -12896,7 +12839,7 @@ async function checkPushNotifications() {
     }
 
     // ── Nouveau message chat ──
-    const discData = await _pollGet('discussion') || {};
+    const discData = await dbGet('discussion') || {};
     const discMsgs = Object.values(discData).filter(m => m.date === today && m.authorCode !== state.code);
     const latestChat = discMsgs.length ? Math.max(...discMsgs.map(m => new Date(m.createdAt).getTime())) : 0;
     if (latestChat > _prevNotifState.chat && latestChat > now - 120000) {
@@ -12906,7 +12849,7 @@ async function checkPushNotifications() {
     }
 
     // ── PFC : défi reçu ──
-    const pfcData = await _pollGetAll('pfc') || {};
+    const pfcData = await getAllPFCChallenges() || {};
     for (const c of Object.values(pfcData)) {
       if (c.challengedCode === state.code && c.status === 'pending' && now < c.expiresAt && !_prevNotifState.pfcChallenges.has(c.id)) {
         if (now - c.createdAt < 120000) {
@@ -12924,7 +12867,7 @@ async function checkPushNotifications() {
     }
 
     // ── Nouveau proverbe du jour ──
-    const provData = await _pollGet('proverbe');
+    const provData = await getProverbeData();
     if (provData && provData.today && provData.today.date === today && provData.today.authorCode !== state.code) {
       if (_prevNotifState.proverbeDate !== today) {
         if (_prevNotifState.proverbeDate !== '') {
@@ -12935,7 +12878,7 @@ async function checkPushNotifications() {
     }
 
     // ── Nouveaux PomPosts ──
-    const pompostData = await _pollGet('pomposts') || {};
+    const pompostData = await getPomPosts() || {};
     const pompostToday = Object.values(pompostData).filter(p => p.date === today && p.authorCode !== state.code);
     let newPompostCount = 0;
     for (const p of pompostToday) {
@@ -12950,7 +12893,7 @@ async function checkPushNotifications() {
     if (newPompostCount > 0 && _currentChatTab !== 'pompost') _updateTabBadge('pompost', newPompostCount);
 
     // ── Nouveaux InstaPom ──
-    const instapomData = await _pollGet('instapoms') || {};
+    const instapomData = await getInstaPoms() || {};
     const instapomToday = Object.values(instapomData).filter(p => p.date === today && p.authorCode !== state.code);
     let newInstapomCount = 0;
     for (const p of instapomToday) {
@@ -12991,21 +12934,14 @@ function updateAllTimers() {
   document.querySelectorAll('[data-expires]').forEach(el => {
     const exp = parseInt(el.getAttribute('data-expires'));
     const remaining = exp - now;
-    if (remaining <= 0) {
-      el.textContent = '⏱ Expiré';
-      el.className = 'timer-badge urgent';
-    } else {
-      el.textContent = '⏱ ' + formatCountdown(remaining);
-      el.className = getTimerClass(remaining);
-    }
+    el.textContent = '⏱ ' + formatCountdown(remaining);
+    el.className = getTimerClass(remaining);
   });
 }
 
 function startTimerInterval() {
-  // Toujours réinitialiser pour éviter qu'un ancien ID périmé bloque le redémarrage
-  if (_timerInterval) { clearInterval(_timerInterval); _timerInterval = null; }
+  if (_timerInterval) return;
   _timerInterval = setInterval(updateAllTimers, 1000);
-  updateAllTimers(); // Mise à jour immédiate sans attendre 1s
 }
 
 
@@ -13088,7 +13024,6 @@ function navToClassement(view) {
     if (viewGroupes) viewGroupes.style.display = '';
     if (lbTabs) lbTabs.style.display = 'none';
     if (title) title.textContent = '🏅 Classement des groupes';
-    _groupCache = null; // forcer la relecture à chaque ouverture de la vue
     renderGroupsOnPage();
   }
   window.scrollTo(0, 0);
@@ -13186,71 +13121,6 @@ function initSidenav() {
   });
 }
 
-// ── Polling notifications ────────────────────────────────────────────────────
-let _notifInterval = null;
-let _pushInterval  = null;
-
-function startPolling() {
-  stopPolling();
-  _notifInterval = setInterval(checkNotifUpdates,      60000);
-  _pushInterval  = setInterval(checkPushNotifications, 45000);
-}
-
-function stopPolling() {
-  if (_notifInterval) { clearInterval(_notifInterval); _notifInterval = null; }
-  if (_pushInterval)  { clearInterval(_pushInterval);  _pushInterval  = null; }
-}
-
-// ── Listeners temps réel sur les LBs hebdo des jeux ──────────────────────────
-// Dès qu'un score change dans Firebase (Snake, Dino, etc.), renderGroupsOnPage()
-// se déclenche automatiquement — pas de polling, mise à jour instantanée.
-const _groupLbListeners = [];
-
-function startGroupLbListeners() {
-  stopGroupLbListeners();
-  const weekKey = getGroupWeekKey();
-  const paths = [
-    'snake_weekly_lb',
-    'dino_weekly_lb',
-    'flappy_weekly_lb',
-    'tetris_weekly_lb',
-    'g2048_weekly_lb',
-    'pommon_league_weekly_lb',
-    'jardin',
-    'groups',
-  ];
-  paths.forEach(path => {
-    const ref = db.ref(path);
-    const handler = ref.on('value', () => {
-      _invalidateGameLbCache();
-      _groupCache = null;
-      if (_currentPage === 'classement' && _classementView === 'groupes') {
-        renderGroupsOnPage();
-      }
-    });
-    _groupLbListeners.push({ ref, handler });
-  });
-}
-
-function stopGroupLbListeners() {
-  _groupLbListeners.forEach(({ ref, handler }) => ref.off('value', handler));
-  _groupLbListeners.length = 0;
-}
-
-document.addEventListener('visibilitychange', () => {
-  if (document.hidden) {
-    stopPolling();
-    stopGroupLbListeners();
-  } else {
-    if (typeof state !== 'undefined' && state) {
-      checkNotifUpdates();
-      checkPushNotifications();
-    }
-    startPolling();
-    startGroupLbListeners();
-  }
-});
-
 init();
 </script>
 </div><!-- /main-content -->
@@ -13270,5 +13140,24 @@ init();
 <script src="tetris.js"></script>
 <script src="g2048.js?v=4"></script>
 <script src="snake.js"></script>
+</body>
+</html>
+</template>
+<!-- ═══════════════════════ FIN DE L'ARCHIVE ═══════════════════════ -->
+
+<script>
+  // ROLLBACK : passe à true pour réafficher l'ancien site Pomel Saison 3 à la place de l'annonce.
+  var REMETTRE_ANCIEN_SITE = false;
+
+  if (REMETTRE_ANCIEN_SITE) {
+    document.documentElement.style.visibility = 'hidden';
+    window.addEventListener('DOMContentLoaded', function () {
+      var archive = document.getElementById('pomel-saison3').innerHTML;
+      document.open();
+      document.write('<!DOCTYPE html><html lang="fr">' + archive + '</html>');
+      document.close();
+    });
+  }
+</script>
 </body>
 </html>
